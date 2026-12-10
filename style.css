@@ -1,0 +1,43 @@
+:root{--paper:#eef2ec;--ink:#1d2b2a;--muted:#55665f;--line:#c9d4c9;--excel:#1f7a4d;--word:#2b5daa;--card:#fafcf8}
+@media (prefers-color-scheme:dark){:root{--paper:#16201f;--ink:#e8f0e8;--muted:#a3b5ab;--line:#2f413d;--excel:#5cc790;--word:#7fa8ea;--card:#1d2a28}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--excel);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:56rem;margin:0 auto;padding:1.2rem 1.5rem}
+.mark{font-weight:800;border:2px solid var(--ink);padding:.1rem .5rem;border-radius:.3rem}
+nav a{margin-left:1.2rem;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink);text-decoration:underline}
+main,footer{max-width:56rem;margin:0 auto;padding:0 1.5rem}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.hero{border-top:0;padding-top:2rem}
+h1{font-size:clamp(3rem,10vw,6.5rem);line-height:.95;font-weight:800;letter-spacing:-.03em;margin:1.5rem 0 1rem}
+h2{font-size:1.9rem;margin:0 0 1rem;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin:0 0 .4rem}
+.lead{font-size:1.25rem;max-width:34rem;color:var(--muted)}
+.sheet{display:grid;grid-template-columns:2rem 1fr 1.6fr;max-width:28rem;border:1px solid var(--line);background:var(--card);font-size:.9rem;border-radius:.3rem;overflow:hidden}
+.sheet span{padding:.25rem .6rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:1.9rem}
+.sheet .col,.sheet .row{background:var(--line);color:var(--muted);text-align:center;padding:.25rem 0}
+.sheet .col:nth-child(1){grid-column:1}
+.sheet .wide{grid-column:auto}
+.sheet .cell:nth-of-type(odd){color:var(--muted)}
+.sheet .col:nth-child(4){grid-column:3}
+.btn,.mail{display:inline-block}
+.btn{background:var(--excel);color:#fff;padding:.7rem 1.4rem;border-radius:.4rem;text-decoration:none;font-weight:600;margin-top:.8rem}
+@media (prefers-color-scheme:dark){.btn{color:#0e1a17}}
+.btn:hover{filter:brightness(1.1)}
+.mail{font-size:1.4rem;font-weight:600}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:5rem 1fr;padding:1rem 0;border-bottom:1px solid var(--line)}
+.timeline strong{color:var(--muted)}
+.score{margin:0;font-size:2rem;font-weight:800;color:var(--excel)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-bottom:1.5rem}
+.chips,.plain{list-style:none;padding:0;margin:0 0 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{border:1px solid var(--line);background:var(--card);padding:.25rem .9rem;border-radius:2rem}
+.chips .word{border-color:var(--word);color:var(--word)}
+.chips .excel{border-color:var(--excel);color:var(--excel)}
+.plain li{padding:.35rem 0;border-bottom:1px dashed var(--line)}
+footer{padding-top:2rem;padding-bottom:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:40rem){.split{grid-template-columns:1fr}nav a{margin-left:.8rem}.timeline li{grid-template-columns:4rem 1fr}}
