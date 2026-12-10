@@ -1,43 +1,391 @@
-:root{--paper:#eef2ec;--ink:#1d2b2a;--muted:#55665f;--line:#c9d4c9;--excel:#1f7a4d;--word:#2b5daa;--card:#fafcf8}
-@media (prefers-color-scheme:dark){:root{--paper:#16201f;--ink:#e8f0e8;--muted:#a3b5ab;--line:#2f413d;--excel:#5cc790;--word:#7fa8ea;--card:#1d2a28}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--excel);outline-offset:3px}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:56rem;margin:0 auto;padding:1.2rem 1.5rem}
-.mark{font-weight:800;border:2px solid var(--ink);padding:.1rem .5rem;border-radius:.3rem}
-nav a{margin-left:1.2rem;text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--ink);text-decoration:underline}
-main,footer{max-width:56rem;margin:0 auto;padding:0 1.5rem}
-section{padding:3rem 0;border-top:1px solid var(--line)}
-.hero{border-top:0;padding-top:2rem}
-h1{font-size:clamp(3rem,10vw,6.5rem);line-height:.95;font-weight:800;letter-spacing:-.03em;margin:1.5rem 0 1rem}
-h2{font-size:1.9rem;margin:0 0 1rem;letter-spacing:-.01em}
-h3{font-size:1.1rem;margin:0 0 .4rem}
-.lead{font-size:1.25rem;max-width:34rem;color:var(--muted)}
-.sheet{display:grid;grid-template-columns:2rem 1fr 1.6fr;max-width:28rem;border:1px solid var(--line);background:var(--card);font-size:.9rem;border-radius:.3rem;overflow:hidden}
-.sheet span{padding:.25rem .6rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:1.9rem}
-.sheet .col,.sheet .row{background:var(--line);color:var(--muted);text-align:center;padding:.25rem 0}
-.sheet .col:nth-child(1){grid-column:1}
-.sheet .wide{grid-column:auto}
-.sheet .cell:nth-of-type(odd){color:var(--muted)}
-.sheet .col:nth-child(4){grid-column:3}
-.btn,.mail{display:inline-block}
-.btn{background:var(--excel);color:#fff;padding:.7rem 1.4rem;border-radius:.4rem;text-decoration:none;font-weight:600;margin-top:.8rem}
-@media (prefers-color-scheme:dark){.btn{color:#0e1a17}}
-.btn:hover{filter:brightness(1.1)}
-.mail{font-size:1.4rem;font-weight:600}
-.timeline{list-style:none;margin:0;padding:0}
-.timeline li{display:grid;grid-template-columns:5rem 1fr;padding:1rem 0;border-bottom:1px solid var(--line)}
-.timeline strong{color:var(--muted)}
-.score{margin:0;font-size:2rem;font-weight:800;color:var(--excel)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-bottom:1.5rem}
-.chips,.plain{list-style:none;padding:0;margin:0 0 1rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.chips li{border:1px solid var(--line);background:var(--card);padding:.25rem .9rem;border-radius:2rem}
-.chips .word{border-color:var(--word);color:var(--word)}
-.chips .excel{border-color:var(--excel);color:var(--excel)}
-.plain li{padding:.35rem 0;border-bottom:1px dashed var(--line)}
-footer{padding-top:2rem;padding-bottom:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
-@media (max-width:40rem){.split{grid-template-columns:1fr}nav a{margin-left:.8rem}.timeline li{grid-template-columns:4rem 1fr}}
+
+:root {
+  --paper: #f0f5ef;
+  --ink: #172d27;
+  --muted: #65776d;
+  --line: #d5e1d6;
+  --excel: #16834e;
+  --word: #3268c5;
+  --card: #ffffff;
+  --shadow: 0 12px 35px rgba(27, 65, 44, .08);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101b18;
+    --ink: #edf7ef;
+    --muted: #a5b8ab;
+    --line: #2d4038;
+    --excel: #58d28f;
+    --word: #8bb3ff;
+    --card: #1a2923;
+    --shadow: 0 12px 35px rgba(0,0,0,.2);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 5%, rgba(31,122,77,.09), transparent 30%),
+    radial-gradient(circle at 90% 30%, rgba(43,93,170,.07), transparent 28%),
+    var(--paper);
+  color: var(--ink);
+  font: 400 1.05rem/1.7 "Bricolage Grotesque",
+        system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--excel);
+  outline-offset: 4px;
+}
+
+/* Navigation */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.mark {
+  font-weight: 900;
+  border: 2px solid var(--excel);
+  color: var(--excel);
+  padding: .3rem .75rem;
+  border-radius: 10px;
+  letter-spacing: 1px;
+  transition: .3s ease;
+}
+
+.mark:hover {
+  background: var(--excel);
+  color: white;
+  transform: rotate(-3deg);
+}
+
+nav a {
+  margin-left: 1.2rem;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  transition: .25s;
+}
+
+nav a:hover {
+  color: var(--excel);
+}
+
+/* Main layout */
+
+main, footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.hero {
+  border-top: 0;
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+
+/* Typography */
+
+h1 {
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: -.055em;
+  margin: 1.5rem 0;
+  background: linear-gradient(
+    120deg,
+    var(--ink),
+    var(--excel),
+    var(--word)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  margin: 0 0 1.5rem;
+  letter-spacing: -.035em;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 0 0 .5rem;
+}
+
+.lead {
+  font-size: 1.3rem;
+  max-width: 36rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* Spreadsheet */
+
+.sheet {
+  display: grid;
+  grid-template-columns: 2rem 1fr 1.6fr;
+  max-width: 30rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: .9rem;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: .3s ease;
+}
+
+.sheet:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(31,122,77,.14);
+}
+
+.sheet span {
+  padding: .4rem .6rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-height: 2.2rem;
+}
+
+.sheet .col,
+.sheet .row {
+  background: var(--line);
+  color: var(--muted);
+  text-align: center;
+  padding: .4rem 0;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #16834e, #27a967);
+  color: #fff;
+  padding: .85rem 1.7rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  margin-top: 1rem;
+  box-shadow: 0 8px 20px rgba(22,131,78,.22);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 28px rgba(22,131,78,.3);
+}
+
+.mail {
+  display: inline-block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.mail:hover {
+  color: var(--excel);
+}
+
+/* Timeline */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  padding: 1.2rem;
+  margin-bottom: .7rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.timeline li:hover {
+  transform: translateX(6px);
+  border-color: var(--excel);
+  box-shadow: var(--shadow);
+}
+
+.timeline strong {
+  color: var(--excel);
+}
+
+/* Score */
+
+.score {
+  margin: 0;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--excel);
+  letter-spacing: -2px;
+}
+
+/* Split sections */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Skill chips */
+
+.chips,
+.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+
+.chips li {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: .45rem 1rem;
+  border-radius: 50px;
+  font-size: .9rem;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0,0,0,.025);
+  transition: .25s;
+}
+
+.chips li:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.chips .word {
+  border-color: var(--word);
+  color: var(--word);
+  background: rgba(50,104,197,.07);
+}
+
+.chips .excel {
+  border-color: var(--excel);
+  color: var(--excel);
+  background: rgba(22,131,78,.07);
+}
+
+/* Simple lists */
+
+.plain li {
+  padding: .7rem 0;
+  border-bottom: 1px dashed var(--line);
+  transition: .2s;
+}
+
+.plain li:hover {
+  padding-left: .5rem;
+  color: var(--excel);
+}
+
+/* Footer */
+
+footer {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  color: var(--muted);
+  font-size: .9rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Animation */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  animation: fadeUp .8s ease both;
+}
+
+section {
+  animation: fadeUp .7s ease both;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 40rem) {
+  .top {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  nav a {
+    margin-left: .5rem;
+    font-size: .9rem;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .timeline li {
+    grid-template-columns: 4rem 1fr;
+  }
+
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  section {
+    padding: 2.8rem 0;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
